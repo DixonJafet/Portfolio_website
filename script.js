@@ -1,6 +1,6 @@
 const slides = document.querySelectorAll('.slide');
 const progressNav = document.getElementById('progressNav');
-const labels = ['Home','Data Projects','FullStack Projects','Skills','Education','Experience'];
+const labels = ['Home','Data Projects','Machine Learning','FullStack Projects','Education','Skills','Experience'];
 let current = 0;
 let current_project; 
 // Build progress dots

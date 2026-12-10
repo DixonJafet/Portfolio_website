@@ -20,7 +20,7 @@
   --green: #22d3a0;
   --topbar-h: 56px;
   --bottombar-h: 68px;
-  --menu-w: 95%;
+  --menu-w: 98%;
   font-family: 'Sora', sans-serif;
 }
 
@@ -439,6 +439,7 @@ color: var(--accent2);
    PROJECTS SLIDE
 =========================== */
 .slide--projects { background: radial-gradient(circle  at 75% 50%, rgba(5, 237, 249, 0.4) 0%, transparent 80%), var(--bg); }
+.slide--machine-learning { background: radial-gradient(ellipse at 50% 80%,rgba(39, 238, 132, 0.4) 0%, transparent 60%), var(--bg); }
 
 .projects-grid {
   display: grid;
@@ -477,7 +478,7 @@ color: var(--accent2);
 /* ===========================
    SKILLS SLIDE
 =========================== */
-.slide--skills { background: radial-gradient(ellipse at 50% 80%,rgba(39, 238, 132, 0.4)  0%, transparent 60%), var(--bg); }
+.slide--skills { background: radial-gradient(ellipse at 25% 55%, rgba(255, 145, 76, 0.42) 0%, transparent 68%), var(--bg); }
 
 .skills-grid {
   display: flex;
@@ -792,25 +793,35 @@ color: var(--accent2);
 
 /* Main title */
 .title {
-  font-size: clamp(1.7rem, 3vw, 2.7rem);
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
   font-weight: 400;
-  line-height: 1;
+  line-height: 1.1;
   color: var(--text);
-  margin-bottom: 10px;
+  margin-bottom: 14px;
   letter-spacing: -0.01em;
 }
 .title strong { font-weight: 700; }
 
-/* Description paragraph */
-.desc {
-  font-size: 1.1rem;
-  color: var(--muted);
-  line-height: 1.75;
-  margin-bottom: 16px;
-  max-width: 320px;
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 360px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
 }
 
-.desc strong { color: #a78bfa; }
+.project-tags li {
+  padding: 6px 11px;
+  border: 1px solid rgba(167,139,250,0.3);
+  border-radius: 999px;
+  background: rgba(167,139,250,0.08);
+  color: #c4b5fd;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
 
 /* CTA button — matches Edge "Try now" pill */
 .cta {
@@ -869,41 +880,22 @@ color: var(--accent2);
 /* ─── RIGHT COLUMN: IMAGE ────────────────────── */
 .right {
   flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.project-vid {
+.right iframe {
   width: 100%;
-  max-width: 1280px;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+  max-width: none;
+  height: min(85vh, calc(100vh - 112px), 900px);
+  aspect-ratio: auto;
+  border: 0;
   border-radius: 20px;
   box-shadow: 0 32px 80px rgba(0,0,0,0.6);
   display: block;
 }
-
-.project-dsh {
-  width: 98%;
-  max-width: 1200px;
-  height: 540px;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: 20px;
-  box-shadow: 0 32px 80px rgba(0,0,0,0.6);
-  display: block;
-}
-
-.project-webmo {
-  width: 90%;
-  height: 600px;
-  object-fit: cover;
-  border-radius: 20px;
-  box-shadow: 0 32px 80px rgba(0,0,0,0.6);
-  display: block;
-}
-
 
 .project-img {
   width: 100%;
@@ -923,12 +915,20 @@ color: var(--accent2);
 @media (max-width: 900px) {
   .content { flex-direction: column; padding: 40px 28px 16px; gap: 28px; }
   .left { flex: none; }
+  .right { width: 100%; }
   .project-img { max-height: 40vh; }
+  .right iframe {
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
 }
 
 
 .carousel {
   display: flex; /* Ensures slides sit in a row */
+  width: 100%;
+  min-width: 0;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
@@ -955,33 +955,53 @@ color: var(--accent2);
     position: fixed;
     position-anchor: --carousel;
     position-visibility: always;
-    font-family: "Material Symbols Outlined";
+    position-area: center;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(255,255,255,0.24);
+    border-radius: 50%;
+    color: var(--text);
+    background: rgba(17,17,17,0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    font: 1.1rem/1 'Sora', sans-serif;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
   }
 
   &::scroll-button(right) {
-    position-area: inline-end center;
-    content: 'Next >';
-    color:#fbfbfb;
-    background-color: #a78bfa;
-    border-top-right-radius: 20px;
-    border-bottom-right-radius: 20px;
-    border-style: none;
-    width: 60px;
-    font-size: 0.9rem;
-    left: -20px; 
+    content: '→';
+    justify-self: end;
+    margin-inline: 16px;
   }
 
   &::scroll-button(left) {
-    position-area: inline-start center;
-    content: '<';
-    color:#fbfbfb;
-    background-color: #a78bfa;
-    border-top-left-radius: 20px;
-    border-bottom-left-radius: 20px;
-    border-style: none;
-    width: 20px;
-    font-size: 1.1rem;
-    left: 10px; 
+    content: '←';
+    justify-self: start;
+    margin-inline: 16px;
+  }
+
+  &::scroll-button(*):hover:not(:disabled) {
+    border-color: var(--accent2);
+    color: var(--accent2);
+    background: rgba(17,17,17,0.94);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45), 0 0 16px rgba(80,208,255,0.18);
+    transform: scale(1.06);
+  }
+
+  &::scroll-button(*):focus-visible {
+    outline: 2px solid var(--accent2);
+    outline-offset: 3px;
+  }
+
+  &::scroll-button(*):disabled {
+    opacity: 0;
+    pointer-events: none;
   }
 }
 
