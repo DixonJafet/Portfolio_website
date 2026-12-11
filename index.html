@@ -184,6 +184,13 @@
               <p>React storefront with personalized recommendations</p>
             </div>
           </div>
+          <div class="proj-card" onclick="openMenu('project_2')">
+            <div class="proj-img">🎓</div>
+            <div class="proj-info">
+              <h3>VirtualClassRoom</h3>
+            <p>Google Classroom-style app on Azure</p>
+            </div>
+          </div>
           <div class="proj-card" onclick="openMenu('project_3')">
             <div class="proj-img">🧠</div>
             <div class="proj-info">
@@ -294,22 +301,34 @@
           <div class="skill-block">
             <h4>Data Science</h4>
             <div class="skill-tags">
-              <span>PowerBI</span><span>Spark</span><span>Airflow</span>
-              <span>Pandas</span><span>Tableau</span><span>Snowflake</span>
+              <span>Power BI</span><span>Spark</span><span>PySpark</span>
+              <span>Airflow</span><span>Pandas</span><span>Tableau</span>
+              <span>Snowflake</span><span>dbt</span><span>Matplotlib</span>
+              <span>Jupyter Notebook</span><span>BigQuery</span>
+            </div>
+          </div>
+          <div class="skill-block">
+            <h4>AI &amp; Machine Learning</h4>
+            <div class="skill-tags">
+              <span>Azure AI Foundry</span><span>Azure OpenAI</span>
+              <span>Azure AI Search</span><span>GPT-5 mini</span>
+              <span>RAG</span><span>MLOps</span><span>MCPs</span>
             </div>
           </div>
           <div class="skill-block">
             <h4>Databases</h4>
             <div class="skill-tags">
               <span>MySQL</span><span>PostgreSQL</span><span>MongoDB</span>
-              <span>Redis</span><span>SQL Server</span>
+              <span>Redis</span><span>SQL Server</span><span>SQL</span>
             </div>
           </div>
           <div class="skill-block">
             <h4>Cloud &amp; DevOps</h4>
             <div class="skill-tags">
-              <span>AWS Lambda</span><span>EC2</span><span>S3</span>
-              <span>Azure</span><span>Docker</span><span>Kubernetes</span>
+              <span>AWS Lambda</span><span>EC2</span><span>Amazon S3</span>
+              <span>AWS Glue</span><span>Azure</span><span>Google Cloud</span>
+              <span>Azure Functions</span><span>Azure Container Apps</span>
+              <span>Vercel</span><span>Docker</span><span>Kubernetes</span>
             </div>
           </div>
           <div class="skill-block">
@@ -323,6 +342,7 @@
             <h4>Frameworks</h4>
             <div class="skill-tags">
               <span>.NET MVC</span><span>Node.js</span><span>React</span>
+              <span>Vite</span><span>FastAPI</span><span>ASP.NET Core</span>
               <span>Angular</span><span>SpringBoot</span>
             </div>
           </div>
@@ -966,6 +986,28 @@
       </div><!-- /content -->
     </div><!-- /Projects -->
     </nav>
+    <section
+      class="ai-chat-panel"
+      id="aiChatPanel"
+      role="dialog"
+      aria-labelledby="aiChatTitle"
+      aria-hidden="true">
+      <div class="ai-chat-header">
+        <h2 id="aiChatTitle">Ask DixonGPT</h2>
+        <button
+          class="ai-chat-close"
+          id="aiChatClose"
+          type="button"
+          aria-label="Close AI chat"
+          onclick="closeAiChat()">×</button>
+      </div>
+      <iframe
+        id="aiChatFrame"
+        src="about:blank"
+        title="DixonGPT AI assistant"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </section>
     <!-- BOTTOM BAR -->
     <footer class="bottombar">
       <div class="bottombar-brand">

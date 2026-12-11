@@ -877,6 +877,88 @@ color: var(--accent2);
 }
 .secondary-link svg { opacity: 0.7; flex-shrink: 0; }
 
+.ask-ai-button {
+  align-self: flex-start;
+  margin-top: 16px;
+  padding: 11px 22px;
+  border: 1.5px solid var(--accent2);
+  border-radius: 24px;
+  background: rgba(80, 208, 255, 0.12);
+  color: var(--text);
+  font-family: 'Sora', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.ask-ai-button:hover {
+  background: rgba(80, 208, 255, 0.24);
+  transform: translateY(-1px);
+}
+.ask-ai-button:focus-visible,
+.ai-chat-close:focus-visible {
+  outline: 2px solid var(--accent2);
+  outline-offset: 3px;
+}
+
+.ai-chat-panel {
+  position: fixed;
+  left: 20px;
+  bottom: calc(var(--bottombar-h) + 12px);
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  width: min(390px, calc(100vw - 24px));
+  height: min(620px, calc(100dvh - var(--bottombar-h) - 24px));
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #111827;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  visibility: hidden;
+}
+.ai-chat-panel.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  visibility: visible;
+}
+.ai-chat-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: #1a202c;
+}
+.ai-chat-header h2 {
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.ai-chat-close {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.ai-chat-panel iframe {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  background: #212529;
+}
+
 /* ─── RIGHT COLUMN: IMAGE ────────────────────── */
 .right {
   flex: 1;
@@ -921,6 +1003,15 @@ color: var(--accent2);
     max-width: 100%;
     height: auto;
     aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 600px) {
+  .ai-chat-panel {
+    left: 12px;
+    bottom: calc(var(--bottombar-h) + 8px);
+    width: calc(100vw - 24px);
+    height: calc(100dvh - var(--bottombar-h) - 20px);
   }
 }
 
