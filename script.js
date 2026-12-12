@@ -69,6 +69,7 @@ document.getElementById('menuOverlay').classList.add('open');
 document.getElementById(project).classList.add('open');/*this is where the project dive go */
 }
 function closeMenu() {
+closeAiChat(false);
 document.getElementById(current_project).classList.remove('open');
 document.getElementById('sideMenu').classList.remove('open');
 document.getElementById('menuOverlay').classList.remove('open');
@@ -92,12 +93,13 @@ aiChatPanel.setAttribute('aria-hidden', 'false');
 aiChatCloseButton.focus();
 }
 
-function closeAiChat() {
+function closeAiChat(restoreFocus = true) {
 if (!aiChatPanel.classList.contains('open')) return;
 
 aiChatPanel.classList.remove('open');
 aiChatPanel.setAttribute('aria-hidden', 'true');
-if (aiChatTrigger) aiChatTrigger.focus();
+if (restoreFocus && aiChatTrigger) aiChatTrigger.focus();
+aiChatTrigger = null;
 }
 
 function handleSearch(e) {
