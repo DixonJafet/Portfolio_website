@@ -49,7 +49,9 @@ labels.forEach((label, i) => {
     progressNav.appendChild(item);
 });
 
-function goToSlide(index) {
+function goToSlide(index, updateHash = true) {
+if (index < 0 || index >= slides.length) return;
+if (current_project && index !== current) closeMenu(false);
 slides[current].classList.remove('active');
 document.querySelectorAll('.progress-item')[current].classList.remove('active');
 current = index;
@@ -57,24 +59,41 @@ slides[current].classList.add('active');
 document.querySelectorAll('.progress-item')[current].classList.add('active');
 document.getElementById('prevBtn').disabled = current === 0;
 document.getElementById('nextBtn').disabled = current === slides.length - 1;
+if (updateHash && location.hash !== `#${slides[current].id}`) {
+    location.hash = slides[current].id;
+}
 }
 
 function nextSlide() { if (current < slides.length - 1) goToSlide(current + 1); }
 function prevSlide() { if (current > 0) goToSlide(current - 1); }
 
-function openMenu(project) {
+function findProjectSlide(project) {
+const handler = `openMenu('${project}')`;
+return Array.from(slides).findIndex(slide =>
+    Array.from(slide.querySelectorAll('[onclick]')).some(card => card.getAttribute('onclick') === handler)
+);
+}
+
+function openMenu(project, updateHash = true) {
+const projectPanel = document.getElementById(project);
+if (!projectPanel) return;
+if (current_project && current_project !== project) closeMenu(false);
 current_project = project;
 document.getElementById('sideMenu').classList.add('open');
 document.getElementById('menuOverlay').classList.add('open');
-document.getElementById(project).classList.add('open');/*this is where the project dive go */
+projectPanel.classList.add('open');
+if (updateHash && location.hash !== `#${project}`) location.hash = project;
 }
-function closeMenu() {
+function closeMenu(updateHash = true) {
 closeAiChat(false);
-document.getElementById(current_project).classList.remove('open');
+const closedProject = current_project;
+if (closedProject) document.getElementById(closedProject).classList.remove('open');
 document.getElementById('sideMenu').classList.remove('open');
 document.getElementById('menuOverlay').classList.remove('open');
-
-
+current_project = null;
+if (updateHash && closedProject && location.hash === `#${closedProject}`) {
+    history.replaceState(null, '', `#${slides[current].id}`);
+}
 }
 
 function openAiChat(projectName, trigger) {
@@ -108,6 +127,30 @@ const idx = labels.findIndex(l => l.toLowerCase().includes(val));
 if (e.key === 'Enter' && idx !== -1) goToSlide(idx);
 }
 
+function syncRouteFromHash() {
+const route = location.hash.slice(1);
+const sectionIndex = Array.from(slides).findIndex(slide => slide.id === route);
+
+if (!route) {
+    if (current_project) closeMenu(false);
+    goToSlide(0, false);
+    return;
+}
+
+if (sectionIndex !== -1) {
+    if (current_project) closeMenu(false);
+    goToSlide(sectionIndex, false);
+    return;
+}
+
+const projectPanel = document.getElementById(route);
+if (projectPanel && route.startsWith('project_') && projectPanel.classList.contains('content')) {
+    const projectSlideIndex = findProjectSlide(route);
+    if (projectSlideIndex !== -1) goToSlide(projectSlideIndex, false);
+    openMenu(route, false);
+}
+}
+
 // Keyboard navigation
 document.addEventListener('keydown', e => {
 if (e.key === 'ArrowRight') nextSlide();
@@ -115,4 +158,6 @@ if (e.key === 'ArrowLeft') prevSlide();
 if (e.key === 'Escape') closeAiChat();
 });
 
-goToSlide(0);
+goToSlide(0, false);
+window.addEventListener('hashchange', syncRouteFromHash);
+syncRouteFromHash();
