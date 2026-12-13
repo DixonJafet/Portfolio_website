@@ -1,6 +1,22 @@
 const slides = document.querySelectorAll('.slide');
 const progressNav = document.getElementById('progressNav');
 const labels = ['Home','Data Projects','LLM & ML Projects','FullStack Projects','Education','Skills','Experience'];
+const projectSlugs = {
+    project_1: 'train-tickets',
+    project_2: 'virtual-classroom',
+    project_3: 'dixon-gpt',
+    project_4: 'cr-elections',
+    project_5: 'flight-delay-prediction',
+    project_6: 'data-population-dashboards',
+    project_7: 'data-science-projects',
+    project_8: 'data-bicycle-dashboards',
+    project_9: 'data-products-dashboards',
+    project_12: 'ecommerce-data',
+    project_13: 'soccer-network-data',
+    project_14: 'chathub-dixon',
+    project_15: 'market-dixon',
+    project_16: 'social-media-stats'
+};
 let current = 0;
 let current_project; 
 let activeAiProjectName = null;
@@ -82,7 +98,8 @@ current_project = project;
 document.getElementById('sideMenu').classList.add('open');
 document.getElementById('menuOverlay').classList.add('open');
 projectPanel.classList.add('open');
-if (updateHash && location.hash !== `#${project}`) location.hash = project;
+const projectSlug = projectSlugs[project] || project;
+if (updateHash && location.hash !== `#${projectSlug}`) location.hash = projectSlug;
 }
 function closeMenu(updateHash = true) {
 closeAiChat(false);
@@ -91,7 +108,8 @@ if (closedProject) document.getElementById(closedProject).classList.remove('open
 document.getElementById('sideMenu').classList.remove('open');
 document.getElementById('menuOverlay').classList.remove('open');
 current_project = null;
-if (updateHash && closedProject && location.hash === `#${closedProject}`) {
+const closedProjectSlug = projectSlugs[closedProject] || closedProject;
+if (updateHash && closedProject && location.hash === `#${closedProjectSlug}`) {
     history.replaceState(null, '', `#${slides[current].id}`);
 }
 }
@@ -143,11 +161,15 @@ if (sectionIndex !== -1) {
     return;
 }
 
-const projectPanel = document.getElementById(route);
-if (projectPanel && route.startsWith('project_') && projectPanel.classList.contains('content')) {
-    const projectSlideIndex = findProjectSlide(route);
+const matchedProject = Object.keys(projectSlugs).find(project => projectSlugs[project] === route);
+const legacyProject = projectSlugs[route] ? route : null;
+const project = matchedProject || legacyProject;
+const projectPanel = project && document.getElementById(project);
+if (projectPanel && projectPanel.classList.contains('content')) {
+    const projectSlideIndex = findProjectSlide(project);
     if (projectSlideIndex !== -1) goToSlide(projectSlideIndex, false);
-    openMenu(route, false);
+    openMenu(project, false);
+    if (legacyProject) history.replaceState(null, '', `#${projectSlugs[project]}`);
 }
 }
 
