@@ -29,6 +29,8 @@ document.querySelectorAll('.content[id^="project_"]').forEach(project => {
     const title = project.querySelector('.title');
     const leftColumn = project.querySelector('.left');
     const githubLink = project.querySelector('a[href*="github.com/"]');
+    const id = project.id;
+    if (id === "project_14") return;
     if (!title || !leftColumn || !githubLink) return;
 
     const githubPath = new URL(githubLink.href).pathname.split('/').filter(Boolean);
