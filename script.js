@@ -116,6 +116,17 @@ if (updateHash && closedProject && location.hash === `#${closedProjectSlug}`) {
 }
 }
 
+function showProjectMedia(projectPanel, mediaType) {
+const targetSlide = projectPanel.querySelector(`.carousel__slide[data-media="${mediaType}"]`);
+if (!targetSlide) return;
+
+requestAnimationFrame(() => {
+    const carousel = targetSlide.closest('.carousel');
+    if (!carousel) return;
+    carousel.scrollLeft += targetSlide.getBoundingClientRect().left - carousel.getBoundingClientRect().left;
+});
+}
+
 function openAiChat(projectName, trigger) {
 const projectUrl = new URL('https://dixon-gpt.vercel.app/');
 projectUrl.searchParams.set('embed', '1');
@@ -150,6 +161,8 @@ if (e.key === 'Enter' && idx !== -1) goToSlide(idx);
 function syncRouteFromHash() {
 const route = location.hash.slice(1);
 const sectionIndex = Array.from(slides).findIndex(slide => slide.id === route);
+const mediaRoute = route.match(/^(.*)-(live|video)$/);
+const projectRoute = mediaRoute ? mediaRoute[1] : route;
 
 if (!route) {
     if (current_project) closeMenu(false);
@@ -163,15 +176,20 @@ if (sectionIndex !== -1) {
     return;
 }
 
-const matchedProject = Object.keys(projectSlugs).find(project => projectSlugs[project] === route);
-const legacyProject = projectSlugs[route] ? route : null;
+const matchedProject = Object.keys(projectSlugs).find(project => projectSlugs[project] === projectRoute);
+const legacyProject = projectSlugs[projectRoute] ? projectRoute : null;
 const project = matchedProject || legacyProject;
 const projectPanel = project && document.getElementById(project);
 if (projectPanel && projectPanel.classList.contains('content')) {
+    if (mediaRoute && !projectPanel.querySelector(`.carousel__slide[data-media="${mediaRoute[2]}"]`)) return;
     const projectSlideIndex = findProjectSlide(project);
     if (projectSlideIndex !== -1) goToSlide(projectSlideIndex, false);
     openMenu(project, false);
-    if (legacyProject) history.replaceState(null, '', `#${projectSlugs[project]}`);
+    showProjectMedia(projectPanel, mediaRoute ? mediaRoute[2] : 'live');
+    if (legacyProject) {
+        const mediaSuffix = mediaRoute ? `-${mediaRoute[2]}` : '';
+        history.replaceState(null, '', `#${projectSlugs[project]}${mediaSuffix}`);
+    }
 }
 }
 
